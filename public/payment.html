@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --card-bg: #1a1c1a;
+            --card-border: rgba(255, 255, 255, 0.05);
+            --accent: #afff00;
+            --accent-glow: rgba(175, 255, 0, 0.2);
+        }
+
+        .payment-page-body {
+            background-color: #121412; 
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .payment-container {
+            flex: 1;
+            padding: 180px 6% 100px;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .payment-header {
+            margin-bottom: 60px;
+            border-left: 4px solid var(--accent);
+            padding-left: 30px;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .payment-header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .total-info-bar {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .total-info-bar strong {
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px; 
+            background: var(--card-border);
+            border: 1px solid var(--card-border);
+        }
+
+        .payment-card {
+            background: #121412;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .payment-card:hover {
+            background: #1a1c1a;
+        }
+
+        .payment-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+
+        .payment-card:hover::after {
+            width: 100%;
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 320px; 
+            margin-bottom: 20px;
+            opacity: 0.8;
+            transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        .payment-card:hover .canvas-container {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .card-meta {
+            margin-top: auto;
+        }
+
+        .card-meta h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .card-meta p {
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .method-btn {
+            width: fit-content;
+            padding: 12px 30px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .method-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            transform: translateX(-101%);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .method-btn:hover {
+            color: #000;
+        }
+
+        .method-btn:hover::before {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 1024px) {
+            .payment-grid { grid-template-columns: 1fr; }
+        }
+
+        
+        .method-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .method-modal.active { display: flex; }
+
+        .modal-content {
+            background: #121412;
+            border: 1px solid var(--card-border);
+            padding: 60px;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: #555;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .card-item {
+            background: #121412;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-item:hover { background: #1a1c1a; }
+
+        .form-field {
+            margin-bottom: 20px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--card-border);
+            padding: 10px 0;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        
+        .payment-overlay {
+            position: fixed;
+            inset: 0;
+            background: #121412;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .payment-overlay.active { display: flex; }
+
+        .status-box h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 2px;
+            background: var(--card-border);
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0; left: 0; height: 100%;
+            background: var(--accent);
+            width: 0;
+            transition: width 0.5s ease;
+        }
+
+        
+        body.light-theme.payment-page-body {
+            background-color: #f2f4f1;
+            color: #080a08;
+        }
+        body.light-theme .payment-card {
+            background: #ffffff;
+            border-color: rgba(0,0,0,0.1);
+            color: #080a08;
+        }
+        body.light-theme .payment-card:hover {
+            background: #fcfcfc;
+        }
+        body.light-theme .payment-grid {
+            background: rgba(0,0,0,0.1);
+            border-color: rgba(0,0,0,0.1);
+        }
+        body.light-theme .modal-content {
+            background: #ffffff;
+            border-color: rgba(0,0,0,0.1);
+            color: #080a08;
+        }
+        body.light-theme .card-item {
+            background: #ffffff;
+            color: #080a08;
+        }
+        body.light-theme .card-item:hover { background: #fcfcfc; }
+        body.light-theme .card-list { background: rgba(0,0,0,0.1); }
+        body.light-theme .payment-overlay { background: rgba(242, 244, 241, 0.95); color: #080a08; }
+        body.light-theme .form-input { color: #080a08; border-bottom-color: rgba(0,0,0,0.1); }
+        body.light-theme .method-btn { color: var(--accent); border-color: var(--accent); }
+        body.light-theme .method-btn:hover { color: #ffffff; }
+        body.light-theme .method-btn::before { background: var(--accent); }
+        body.light-theme .progress-bar { background: rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="payment-page-body">
+    <div class="grain"></div>
+    <div id="header-placeholder"></div>
+
+    <main class="payment-container">
+        <header class="payment-header reveal">
+            <span class="step-label">Оформление заказа</span>
+            <h1>Способ оплаты <span>при получении</span></h1>
+            <div class="total-info-bar">
+                Сумма к оплате при получении: <strong id="display-total">0 ₽</strong>
+            </div>
+        </header>
+
+        <div class="payment-grid">
+            
+            <div class="payment-card reveal" onclick="selectPayment('card_receipt')">
+                <div class="canvas-container" id="canvas-card"></div>
+                <div class="card-meta">
+                    <h3>Банковской картой при получении</h3>
+                    <p>Оплата через мобильный терминал курьера или в пункте выдачи.</p>
+                    <button class="method-btn">Выбрать метод</button>
+                </div>
+            </div>
+
+            
+            <div class="payment-card reveal" onclick="selectPayment('cash_receipt')">
+                <div class="canvas-container" id="canvas-cash"></div>
+                <div class="card-meta">
+                    <h3>Наличными при получении</h3>
+                    <p>Оплата наличными средствами курьеру или при самовывозе.</p>
+                    <button class="method-btn">Выбрать метод</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <a href="cart.html" class="text-btn-sm">← Вернуться к спецификации заказа</a>
+        </div>
+    </main>
+
+    
+    <div class="method-modal" id="modal-card_receipt">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModals()">&times;</button>
+            <h2>Оплата картой при получении</h2>
+            <p style="font-size: 0.9rem; color: #aaa; margin-bottom: 30px; line-height: 1.6;">
+                Вы сможете оплатить заказ банковской картой через мобильный терминал курьера в момент доставки, либо на кассе при самовывозе.
+            </p>
+            <button class="method-btn" style="width: 100%;" onclick="startSim()">Подтвердить заказ</button>
+        </div>
+    </div>
+
+    <div class="method-modal" id="modal-cash_receipt">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModals()">&times;</button>
+            <h2>Оплата наличными</h2>
+            <p style="font-size: 0.9rem; color: #aaa; margin-bottom: 30px; line-height: 1.6;">
+                Оплата будет произведена наличными средствами курьеру при получении заказа, либо на кассе при самовывозе.
+            </p>
+            <button class="method-btn" style="width: 100%;" onclick="startSim()">Подтвердить заказ</button>
+        </div>
+    </div>
+
+    <div class="payment-overlay" id="payment-simulation">
+        <div class="status-box">
+            <h2 id="sim-status">Инициализация</h2>
+            <p id="sim-substatus" style="opacity: 0.4;">Выполняется проверка узла связи</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="sim-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+        const scenes = [];
+        let mouse = { x: 0, y: 0 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function init3D(containerId, modelPath, isCrypto = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 2.5)); 
+            const p1 = new THREE.PointLight(0xffffff, 25); 
+            p1.position.set(5, 5, 5);
+            scene.add(p1);
+
+            const p2 = new THREE.PointLight(0xafff00, 15); 
+            p2.position.set(-5, 5, 2);
+            scene.add(p2);
+
+            const modelGroup = new THREE.Group();
+            scene.add(modelGroup);
+
+            if (isCrypto) {
+                
+                const geometry = new THREE.CylinderGeometry(1.6, 1.6, 0.25, 64);
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: 0xffd700, 
+                    metalness: 0.9, 
+                    roughness: 0.2,
+                    emissive: 0x221100
+                });
+                const coinBody = new THREE.Mesh(geometry, material);
+                coinBody.rotation.x = Math.PI / 2;
+                modelGroup.add(coinBody);
+
+                
+                const ringGeom = new THREE.TorusGeometry(1.6, 0.04, 16, 100);
+                const ringMat = new THREE.MeshStandardMaterial({ color: 0xffaa00, metalness: 1 });
+                const r1 = new THREE.Mesh(ringGeom, ringMat); r1.position.z = 0.13;
+                modelGroup.add(r1);
+                const r2 = new THREE.Mesh(ringGeom, ringMat); r2.position.z = -0.13;
+                modelGroup.add(r2);
+
+                
+                const canvas = document.createElement('canvas');
+                canvas.width = 512; canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffd700'; ctx.fillRect(0, 0, 512, 512);
+                ctx.fillStyle = 'black'; ctx.font = 'bold 350px Arial';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('₽', 256, 256);
+
+                const texture = new THREE.CanvasTexture(canvas);
+                const faceGeom = new THREE.CircleGeometry(1.48, 32);
+                const faceMat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.8, roughness: 0.3 });
+                const f1 = new THREE.Mesh(faceGeom, faceMat); f1.position.z = 0.126;
+                modelGroup.add(f1);
+                const f2 = new THREE.Mesh(faceGeom, faceMat); f2.position.z = -0.126; f2.rotation.y = Math.PI;
+                modelGroup.add(f2);
+            } else {
+                const loader = new GLTFLoader();
+                loader.load(modelPath, (gltf) => {
+                    const model = gltf.scene;
+                    const box = new THREE.Box3().setFromObject(model);
+                    const center = box.getCenter(new THREE.Vector3());
+                    model.position.sub(center);
+                    const size = box.getSize(new THREE.Vector3());
+                    const scale = 4.0 / Math.max(size.x, size.y, size.z);
+                    model.scale.set(scale, scale, scale);
+                    modelGroup.add(model);
+                });
+            }
+
+            camera.position.z = 10;
+            scenes.push({ scene, camera, renderer, modelGroup, container });
+        }
+
+        init3D('canvas-card', '3D/card.glb');
+        init3D('canvas-cash', '', true);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            scenes.forEach(s => {
+                
+                s.modelGroup.rotation.y += 0.02;
+                
+                
+                const targetRX = mouse.y * 0.3;
+                const targetRZ = -mouse.x * 0.3;
+                s.modelGroup.rotation.x += (targetRX - s.modelGroup.rotation.x) * 0.05;
+                s.modelGroup.rotation.z += (targetRZ - s.modelGroup.rotation.z) * 0.05;
+
+                s.renderer.render(s.scene, s.camera);
+            });
+        }
+        animate();
+    </script>
+
+    <script>
+        function closeModals() {
+            document.querySelectorAll('.method-modal').forEach(m => m.classList.remove('active'));
+        }
+
+        function selectPayment(method) {
+            closeModals();
+            const modal = document.getElementById(`modal-${method}`);
+            if (modal) modal.classList.add('active');
+        }
+
+        async function startSim() {
+            closeModals();
+            const overlay = document.getElementById('payment-simulation');
+            overlay.classList.add('active');
+
+            const steps = [
+                { status: 'Оформление', sub: 'Формирование накладной', p: 33 },
+                { status: 'Обработка данных', sub: 'Регистрация в системе логистики', p: 66 },
+                { status: 'Завершение', sub: 'Обновление реестра заказов', p: 100 }
+            ];
+
+            for (const step of steps) {
+                document.getElementById('sim-status').textContent = step.status;
+                document.getElementById('sim-substatus').textContent = step.sub;
+                document.getElementById('sim-progress').style.width = step.p + '%';
+                await new Promise(r => setTimeout(r, 1500));
+            }
+
+            document.getElementById('sim-status').textContent = 'ПОДТВЕРЖДЕНО';
+            document.getElementById('sim-status').style.color = 'var(--accent)';
+
+            const cart = JSON.parse(localStorage.getItem('agro_cart') || '[]');
+            const token = localStorage.getItem('agro_access_token');
+            if (token && cart.length > 0) {
+                for (const item of cart) {
+                    try {
+                        await fetch('/api/orders', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify({
+                                productId: item.id || 'cart-item',
+                                productName: item.name || 'Товар',
+                                volume: parseFloat(item.qty) || 1,
+                                services: [],
+                                comment: 'Оплата при получении',
+                                attachmentUrl: ''
+                            })
+                        });
+                    } catch (e) {
+                        console.error('Failed to save order', e);
+                    }
+                }
+            }
+
+            localStorage.removeItem('agro_cart');
+            setTimeout(() => window.location.href = 'profile.html#orders', 2000);
+        }
+
+        const total = localStorage.getItem('agro_last_total');
+        if (total) document.getElementById('display-total').textContent = total;
+    </script>
+</body>
+</html>

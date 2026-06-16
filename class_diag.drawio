@@ -1,0 +1,451 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="class_diagram" name="Диаграмма классов">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================== -->
+        <!-- CLASS: ClientApp (x=450, y=40)             -->
+        <!-- ========================================== -->
+        <mxCell id="class_ClientApp" value="ClientApp" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="450" y="40" width="280" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ClientApp_1" value="+ localStorage : Storage" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="26" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_1" value="+ initAnimations() void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="46" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_2" value="+ initTheme() void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="66" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_3" value="+ initHeaderScroll() void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="86" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_4" value="+ loadComponent(id, path) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="106" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_5" value="+ showServiceWizard(id, name) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="126" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_6" value="+ openDirectOrderModal(product) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="146" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_7" value="+ addToCart(id, name, cat, price, img) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="166" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_8" value="+ toggleProductFavorite(product) Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="186" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_9" value="+ isProductFavorite(id) Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="206" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ClientApp_10" value="+ handleConsultation(e, id, name) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ClientApp">
+          <mxGeometry y="226" width="280" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CLASS: AppController (x=430, y=360)        -->
+        <!-- ========================================== -->
+        <mxCell id="class_AppController" value="AppController" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="430" y="360" width="320" height="366" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_AppController_1" value="+ PORT : Number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="26" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_AppController_2" value="+ USERS_FILE : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="46" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_AppController_3" value="+ ORDERS_FILE : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="66" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_AppController_4" value="+ SERVICES_FILE : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="86" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_AppController_5" value="+ SUPPORT_CHATS_FILE : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="106" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_1" value="+ handleRegister(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="126" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_2" value="+ handleLogin(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="146" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_3" value="+ getProfile(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="166" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_4" value="+ updateProfile(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="186" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_5" value="+ createOrder(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="206" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_6" value="+ getOrders(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="226" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_7" value="+ updateOrderStatus(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="246" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_8" value="+ createServiceRequest(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="266" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_9" value="+ getServiceRequests(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="286" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_10" value="+ getNotifications(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="306" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_11" value="+ markNotificationRead(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="326" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_AppController_12" value="+ handleVkCallback(req, res) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_AppController">
+          <mxGeometry y="346" width="320" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CLASS: DatabaseClient (x=450, y=780)       -->
+        <!-- ========================================== -->
+        <mxCell id="class_DatabaseClient" value="DatabaseClient" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="450" y="780" width="280" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_DatabaseClient_1" value="+ SUPABASE_URL : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="26" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_DatabaseClient_2" value="+ SUPABASE_ANON_KEY : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="46" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_DatabaseClient_1" value="+ supaGet(table, params) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="66" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_DatabaseClient_2" value="+ supaPost(table, body) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="86" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_DatabaseClient_3" value="+ supaPatch(table, id, body) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="106" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_DatabaseClient_4" value="+ supaDelete(table, id) Promise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="126" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_DatabaseClient_5" value="+ readLocal(file) Array" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="146" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_DatabaseClient_6" value="+ writeLocal(file, data) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_DatabaseClient">
+          <mxGeometry y="166" width="280" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CLASS: UserProfile (x=80, y=260)           -->
+        <!-- ========================================== -->
+        <mxCell id="class_UserProfile" value="UserProfile" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="260" width="240" height="346" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_1" value="+ id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="26" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_2" value="+ user_id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="46" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_3" value="+ email : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="66" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_4" value="+ name : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="86" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_5" value="+ surname : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="106" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_6" value="+ organization : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="126" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_7" value="+ position : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="146" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_8" value="+ phone : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="166" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_9" value="+ region : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="186" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_10" value="+ inn : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="206" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_11" value="+ verified : Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="226" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_12" value="+ is_admin : Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="246" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_13" value="+ created_at : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="266" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_UserProfile_14" value="+ updated_at : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="286" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_UserProfile_1" value="+ getProfileInfo() Object" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="306" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_UserProfile_2" value="+ updateProfileData(data) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_UserProfile">
+          <mxGeometry y="326" width="240" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CLASS: Order (x=80, y=660)                -->
+        <!-- ========================================== -->
+        <mxCell id="class_Order" value="Order" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="660" width="240" height="366" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_1" value="+ id : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="26" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_2" value="+ user_id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="46" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_3" value="+ user_email : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="66" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_4" value="+ product_id : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="86" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_5" value="+ product_name : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="106" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_6" value="+ volume : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="126" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_7" value="+ services : List&lt;String&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="146" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_8" value="+ comment : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="166" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_9" value="+ attachment_url : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="186" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_10" value="+ status : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="206" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_11" value="+ tracking_data : Map" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="226" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_12" value="+ total_amount : Decimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="246" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_13" value="+ customer_name : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="266" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_14" value="+ customer_phone : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="286" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Order_15" value="+ created_at : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="306" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_Order_1" value="+ createOrder() Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="326" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_Order_2" value="+ updateStatus(newStatus) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Order">
+          <mxGeometry y="346" width="240" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CLASS: ServiceRequest (x=850, y=260)       -->
+        <!-- ========================================== -->
+        <mxCell id="class_ServiceRequest" value="ServiceRequest" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="850" y="260" width="240" height="326" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_1" value="+ id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="26" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_2" value="+ user_id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="46" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_3" value="+ user_email : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="66" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_4" value="+ service_id : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="86" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_5" value="+ service_name : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="106" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_6" value="+ volume : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="126" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_7" value="+ timeline : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="146" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_8" value="+ options : List&lt;String&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="166" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_9" value="+ comment : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="186" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_10" value="+ status : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="206" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_11" value="+ customer_name : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="226" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_12" value="+ customer_phone : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="246" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ServiceRequest_13" value="+ created_at : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="266" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ServiceRequest_1" value="+ createRequest() Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="286" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_ServiceRequest_2" value="+ updateStatus(newStatus) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_ServiceRequest">
+          <mxGeometry y="306" width="240" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CLASS: Notification (x=860, y=660)        -->
+        <!-- ========================================== -->
+        <mxCell id="class_Notification" value="Notification" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="860" y="660" width="220" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Notification_1" value="+ id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="26" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Notification_2" value="+ user_id : UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="46" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Notification_3" value="+ text : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="66" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Notification_4" value="+ is_read : Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="86" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Notification_5" value="+ time : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="106" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_Notification_6" value="+ created_at : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="126" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_Notification_1" value="+ sendNotification(uId, txt) void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="146" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="meth_Notification_2" value="+ markAsRead() void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#000000;" vertex="1" parent="class_Notification">
+          <mxGeometry y="166" width="220" height="20" as="geometry" />
+        </mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- CONNECTIONS & LINES (ALL SOLID)            -->
+        <!-- ========================================== -->
+        
+        <!-- ClientApp -> AppController -->
+        <mxCell id="conn_ClientApp_AppController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;" edge="1" parent="1" source="class_ClientApp" target="class_AppController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_ClientApp_AppController" value="HTTP (API)" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="conn_ClientApp_AppController">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conn_ClientApp_AppController_src" value="M" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_ClientApp_AppController">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint x="-15" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conn_ClientApp_AppController_tgt" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_ClientApp_AppController">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- AppController -> DatabaseClient -->
+        <mxCell id="conn_AppController_DatabaseClient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;" edge="1" parent="1" source="class_AppController" target="class_DatabaseClient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_conn_AppController_DatabaseClient_src" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_AppController_DatabaseClient">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint x="-15" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conn_AppController_DatabaseClient_tgt" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_AppController_DatabaseClient">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- UserProfile -> Order (Multiplicity 1 to M) -->
+        <mxCell id="conn_UserProfile_Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="class_UserProfile" target="class_Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_conn_UserProfile_Order_src" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_UserProfile_Order">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint x="-15" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conn_UserProfile_Order_tgt" value="M" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_UserProfile_Order">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- UserProfile -> ServiceRequest (Multiplicity 1 to M) -->
+        <mxCell id="conn_UserProfile_ServiceRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="class_UserProfile" target="class_ServiceRequest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_conn_UserProfile_ServiceRequest_src" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_UserProfile_ServiceRequest">
+          <mxGeometry x="-0.9" relative="1" as="geometry">
+            <mxPoint x="15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conn_UserProfile_ServiceRequest_tgt" value="M" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_UserProfile_ServiceRequest">
+          <mxGeometry x="0.9" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- UserProfile -> Notification (Multiplicity 1 to M) -->
+        <mxCell id="conn_UserProfile_Notification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="class_UserProfile" target="class_Notification">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_conn_UserProfile_Notification_src" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_UserProfile_Notification">
+          <mxGeometry x="-0.9" relative="1" as="geometry">
+            <mxPoint x="15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conn_UserProfile_Notification_tgt" value="M" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;fontColor=#000000;fontWeight=bold;" connectable="0" vertex="1" parent="conn_UserProfile_Notification">
+          <mxGeometry x="0.9" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DatabaseClient -> UserProfile (Solid directed association) -->
+        <mxCell id="dep_DatabaseClient_UserProfile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_DatabaseClient" target="class_UserProfile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_dep_DatabaseClient_UserProfile" value="ORM / Query" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="dep_DatabaseClient_UserProfile">
+          <mxGeometry x="0.3" relative="1" as="geometry">
+            <mxPoint x="10" y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DatabaseClient -> Order (Solid directed association) -->
+        <mxCell id="dep_DatabaseClient_Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_DatabaseClient" target="class_Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DatabaseClient -> ServiceRequest (Solid directed association) -->
+        <mxCell id="dep_DatabaseClient_ServiceRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_DatabaseClient" target="class_ServiceRequest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_dep_DatabaseClient_ServiceRequest" value="ORM / Query" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="dep_DatabaseClient_ServiceRequest">
+          <mxGeometry x="0.3" relative="1" as="geometry">
+            <mxPoint x="-10" y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DatabaseClient -> Notification (Solid directed association) -->
+        <mxCell id="dep_DatabaseClient_Notification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_DatabaseClient" target="class_Notification">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Crypto Coin - Three.js</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #ui {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .controls-hint {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h1>Crypto Sphere Token</h1>
+        <div class="controls-hint">Используйте мышь для вращения и зума</div>
+    </div>
+
+    <!-- Подключаем Three.js через CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // Инициализация сцены
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        // Свет
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0xffd700, 200); // Золотистый свет
+        pointLight1.position.set(5, 5, 5);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0x00ffff, 150); // Голубой акцент
+        pointLight2.position.set(-5, -5, 2);
+        scene.add(pointLight2);
+
+        // Группа для монеты
+        const coinGroup = new THREE.Group();
+        scene.add(coinGroup);
+
+        // Геометрия монеты (Цилиндр)
+        const geometry = new THREE.CylinderGeometry(2, 2, 0.3, 64);
+        
+        // Материал монеты (Металлический золотой)
+        const material = new THREE.MeshStandardMaterial({
+            color: 0xffd700,
+            metalness: 0.9,
+            roughness: 0.2,
+            emissive: 0x221100
+        });
+
+        const coinBody = new THREE.Mesh(geometry, material);
+        coinBody.rotation.x = Math.PI / 2; // Поворачиваем вертикально
+        coinGroup.add(coinBody);
+
+        // Создаем "ребро" монеты (ободок)
+        const ringGeometry = new THREE.TorusGeometry(2, 0.05, 16, 100);
+        const ringMaterial = new THREE.MeshStandardMaterial({ color: 0xffaa00, metalness: 1 });
+        const ring1 = new THREE.Mesh(ringGeometry, ringMaterial);
+        ring1.position.z = 0.16;
+        coinGroup.add(ring1);
+
+        const ring2 = new THREE.Mesh(ringGeometry, ringMaterial);
+        ring2.position.z = -0.16;
+        coinGroup.add(ring2);
+
+        // Добавляем символ (буква "C" для Crypto)
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffd700';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = 'black';
+        ctx.font = 'bold 350px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('₿', 256, 256); // Символ биткоина
+
+        const texture = new THREE.CanvasTexture(canvas);
+        const faceGeometry = new THREE.CircleGeometry(1.85, 32);
+        const faceMaterial = new THREE.MeshStandardMaterial({ 
+            map: texture,
+            metalness: 0.8,
+            roughness: 0.3
+        });
+
+        const faceFront = new THREE.Mesh(faceGeometry, faceMaterial);
+        faceFront.position.z = 0.151;
+        coinGroup.add(faceFront);
+
+        const faceBack = new THREE.Mesh(faceGeometry, faceMaterial);
+        faceBack.position.z = -0.151;
+        faceBack.rotation.y = Math.PI;
+        coinGroup.add(faceBack);
+
+        // Настройка камеры
+        camera.position.z = 6;
+
+        // Контроллеры (OrbitControls)
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+
+        // Звездный фон (частицы)
+        const starGeometry = new THREE.BufferGeometry();
+        const starCount = 1000;
+        const starPositions = new Float32Array(starCount * 3);
+        for(let i = 0; i < starCount * 3; i++) {
+            starPositions[i] = (Math.random() - 0.5) * 50;
+        }
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.05 });
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // Анимация
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Автоматическое вращение
+            coinGroup.rotation.y += 0.01;
+            
+            // Легкое покачивание
+            coinGroup.position.y = Math.sin(Date.now() * 0.001) * 0.2;
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Обработка изменения размера окна
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="system_workflow" name="Схема работы системы">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================== -->
+        <!-- CORE PROCESS NODES                         -->
+        <!-- ========================================== -->
+
+        <!-- Start (Начало) -->
+        <mxCell id="node_start" value="Начало" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Main Page (Главная страница) -->
+        <mxCell id="node_main_page" value="Главная страница&#xa;(index.html)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="470" y="100" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Authorized? (Есть токен?) -->
+        <mxCell id="node_dec_auth" value="Авторизация есть?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="475" y="180" width="150" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Check Role? (Роль пользователя) -->
+        <mxCell id="node_dec_role" value="Роль пользователя?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="470" y="290" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Auth Page (Страница авторизации) -->
+        <mxCell id="node_auth_page" value="Страница авторизации&#xa;(auth.html)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="750" y="190" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Registration Form (Заполнение формы регистрации) -->
+        <mxCell id="node_reg_form" value="Заполнение формы&#xa;регистрации" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="960" y="190" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Reg Validation? -->
+        <mxCell id="node_dec_reg_check" value="Проверка?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="965" y="270" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Registration Error Edit (Изменение данных) -->
+        <mxCell id="node_reg_edit" value="Изменение данных" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="960" y="370" width="150" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Login Form (Ввод почты и пароля) -->
+        <mxCell id="node_login_form" value="Ввод почты и пароля" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="750" y="310" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Login Check? -->
+        <mxCell id="node_dec_login_check" value="Проверка?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="760" y="390" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- USER PROFILE AREA (LEFT BRANCH)            -->
+        <!-- ========================================== -->
+
+        <!-- User Profile (Личный кабинет пользователя) -->
+        <mxCell id="node_user_profile" value="Личный кабинет&#xa;Пользователя (profile.html)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="420" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- User Sub-actions -->
+        <mxCell id="node_u_stat" value="Просмотр статистики &amp;&#xa;истории действий" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="330" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_u_order" value="Управление заказами&#xa;(отслеживание / отмена)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="395" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_u_service" value="Заявки на услуги&#xa;(создание через мастер)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="460" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_u_settings" value="Изменение личных&#xa;данных и ИНН" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="525" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_u_password" value="Смена пароля с&#xa;подтверждением по Email" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="590" width="160" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- ADMIN PANEL AREA (RIGHT BRANCH)           -->
+        <!-- ========================================== -->
+
+        <!-- Admin Panel (Панель администратора) -->
+        <mxCell id="node_admin_panel" value="Панель администратора&#xa;(admin.html)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="420" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Admin Column 1: Orders -->
+        <mxCell id="node_adm_col1" value="Управление заказами" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="540" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col1_1" value="Изменение статуса" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="605" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col1_2" value="Редактирование&#xa;логистики и объема" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="660" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Admin Column 2: Products -->
+        <mxCell id="node_adm_col2" value="Управление продукцией" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="540" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col2_1" value="Добавление новых" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="605" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col2_2" value="Удаление продукции" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="660" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Admin Column 3: Services -->
+        <mxCell id="node_adm_col3" value="Управление услугами" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="540" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col3_1" value="Добавление услуг" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="720" y="605" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col3_2" value="Удаление услуг" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="720" y="660" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Admin Column 4: Users Database -->
+        <mxCell id="node_adm_col4" value="База пользователей" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="540" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col4_1" value="Верификация ИНН" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="870" y="605" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col4_2" value="Редактирование ролей" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="870" y="660" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Admin Column 5: Analytics -->
+        <mxCell id="node_adm_col5" value="Аналитика системы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="540" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_adm_col5_1" value="Просмотр графиков&#xa;и показателей" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="605" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- End (Конец) -->
+        <mxCell id="node_end" value="Конец" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="780" width="100" height="50" as="geometry" />
+        </mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- CONNECTIONS & EDGES (SOLID ONLY)           -->
+        <!-- ========================================== -->
+
+        <!-- Start -> Main Page -->
+        <mxCell id="edge_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_start" target="node_main_page">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Main Page -> Dec Auth -->
+        <mxCell id="edge_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_main_page" target="node_dec_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Dec Auth -> Dec Role (Label: Да) -->
+        <mxCell id="edge_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_dec_auth" target="node_dec_role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_edge_3" value="Да" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_3">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint x="-10" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dec Auth -> Auth Page (Label: Нет) -->
+        <mxCell id="edge_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_dec_auth" target="node_auth_page">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_edge_4" value="Нет" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_4">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Auth Page -> Reg Form -->
+        <mxCell id="edge_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_auth_page" target="node_reg_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_edge_5" value="Регистрации нет" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_5">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Reg Form -> Dec Reg Check -->
+        <mxCell id="edge_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_reg_form" target="node_dec_reg_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Dec Reg Check -> Reg Edit (Label: Не верно) -->
+        <mxCell id="edge_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_dec_reg_check" target="node_reg_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_edge_7" value="Не верно" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_7">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint x="30" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Reg Edit -> Reg Form (loop back) -->
+        <mxCell id="edge_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_reg_edit" target="node_reg_form">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1140" y="290" as="targetPoint" />
+            <Array points="1130 393 1130 215" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dec Reg Check -> Login Form (Label: Верно) -->
+        <mxCell id="edge_9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_dec_reg_check" target="node_login_form">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="930 305 930 335" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_edge_9" value="Верно" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_9">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <mxPoint x="10" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Auth Page -> Login Form -->
+        <mxCell id="edge_10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_auth_page" target="node_login_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_edge_10" value="Регистрация есть" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_10">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint x="-50" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Login Form -> Dec Login Check -->
+        <mxCell id="edge_11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_login_form" target="node_dec_login_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Dec Login Check -> Login Form (Label: Не верно) -->
+        <mxCell id="edge_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_dec_login_check" target="node_login_form">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="720 425 720 335" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_edge_12" value="Не верно" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_12">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="-30" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dec Login Check -> Dec Role (Label: Верно) -->
+        <mxCell id="edge_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_dec_login_check" target="node_dec_role">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="830 490 830 325" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_edge_13" value="Верно" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_13">
+          <mxGeometry x="-0.75" relative="1" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dec Role -> User Profile (Label: Пользователь) -->
+        <mxCell id="edge_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_dec_role" target="node_user_profile">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="320 325" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_edge_14" value="Роль &quot;user&quot;" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_14">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dec Role -> Admin Panel (Label: Администратор) -->
+        <mxCell id="edge_15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_dec_role" target="node_admin_panel">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="740 325" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_edge_15" value="Роль &quot;admin&quot;" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontColor=#000000;backgroundColor=#ffffff;" connectable="0" vertex="1" parent="edge_15">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <mxPoint x="15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- USER PROFILE SUB-CONNECTIONS               -->
+        <!-- ========================================== -->
+        <mxCell id="edge_u_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_user_profile" target="node_u_stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_u_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_user_profile" target="node_u_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_u_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_user_profile" target="node_u_service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_u_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_user_profile" target="node_u_settings">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="270 548" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_u_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_user_profile" target="node_u_password">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="270 613" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- ADMIN PANEL COLUMN CONNECTIONS             -->
+        <!-- ========================================== -->
+        <mxCell id="edge_adm_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_admin_panel" target="node_adm_col1">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="740 500 485 500" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_adm_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_admin_panel" target="node_adm_col2">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="740 500 635 500" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_adm_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_admin_panel" target="node_adm_col3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_adm_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_admin_panel" target="node_adm_col4">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="740 500 935 500" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_adm_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_admin_panel" target="node_adm_col5">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="740 500 1085 500" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Column 1 Flow -->
+        <mxCell id="edge_c1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col1" target="node_adm_col1_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col1_1" target="node_adm_col1_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Column 2 Flow -->
+        <mxCell id="edge_c2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col2" target="node_adm_col2_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col2_1" target="node_adm_col2_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Column 3 Flow -->
+        <mxCell id="edge_c3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col3" target="node_adm_col3_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col3_1" target="node_adm_col3_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Column 4 Flow -->
+        <mxCell id="edge_c4_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col4" target="node_adm_col4_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c4_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col4_1" target="node_adm_col4_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Column 5 Flow -->
+        <mxCell id="edge_c5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col5" target="node_adm_col5_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- LOGOUT/EXIT TO END CONNECTIONS             -->
+        <!-- ========================================== -->
+
+        <!-- User Profile logout -> End -->
+        <mxCell id="edge_user_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_user_profile" target="node_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="320 750 450 750 450 805" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin Column 1 bottom -> End -->
+        <mxCell id="edge_c1_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col1_2" target="node_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="485 740 550 740" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin Column 2 bottom -> End -->
+        <mxCell id="edge_c2_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col2_2" target="node_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="635 740 550 740" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin Column 3 bottom -> End -->
+        <mxCell id="edge_c3_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col3_2" target="node_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="785 740 550 740" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin Column 4 bottom -> End -->
+        <mxCell id="edge_c4_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col4_2" target="node_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="935 740 550 740" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin Column 5 bottom -> End -->
+        <mxCell id="edge_c5_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="node_adm_col5_1" target="node_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="1085 750 630 750 630 805" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
